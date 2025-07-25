@@ -1,8 +1,9 @@
-export interface LinkProps{
+export interface clickableIconProps{
     id: number;
     text: string;
     href: string;
     isExternal: boolean;
+    image:ImageProps;
 }
 
 export interface ImageProps{
@@ -38,7 +39,10 @@ export interface LandingPageProps extends Base<"blocks.landing-page">{
     heading: string;
     image: ImageProps;
     mainText: string;
-    contact?: LinkProps;
+    contact?: clickableIconProps;
+    dev?: clickableIconProps;
+    blog?: clickableIconProps;
+    work?: clickableIconProps;
     logo?: logoProps;
     author?: string;
 }

@@ -6,21 +6,25 @@ export interface BlocksLandingPage extends Struct.ComponentSchema {
     displayName: 'LandingPage';
   };
   attributes: {
+    blog: Schema.Attribute.Component<'elements.link', false>;
     contact: Schema.Attribute.Component<'elements.link', false>;
+    dev: Schema.Attribute.Component<'elements.link', false>;
     heading: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
     logo: Schema.Attribute.Component<'elements.logo', false>;
     mainText: Schema.Attribute.Text;
+    work: Schema.Attribute.Component<'elements.link', false>;
   };
 }
 
 export interface ElementsLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_links';
   info: {
-    displayName: 'Link';
+    displayName: 'ClickableIcon';
   };
   attributes: {
     href: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
     isExternal: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     text: Schema.Attribute.String;
   };

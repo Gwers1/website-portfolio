@@ -27,6 +27,21 @@
     },
     "mainText": {
       "type": "text"
+    },
+    "dev": {
+      "type": "component",
+      "component": "elements.link",
+      "repeatable": false
+    },
+    "blog": {
+      "type": "component",
+      "component": "elements.link",
+      "repeatable": false
+    },
+    "work": {
+      "type": "component",
+      "component": "elements.link",
+      "repeatable": false
     }
   },
   "config": {}

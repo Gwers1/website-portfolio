@@ -4,29 +4,56 @@ import { getStrapiURL } from "@/utils/get-strapi-url";
 
 
 const homePageQuery = qs.stringify(
-    {
-        populate:{
-          blocks:{
-            on:{
-              "blocks.landing-page":{
+  {
+    populate:{
+      blocks:{
+        on:{
+          "blocks.landing-page":{
+            populate:{
+              image:{
+                fields: ["url", "alternativeText"]
+              },
+              logo:{
                 populate:{
                   image:{
                     fields: ["url", "alternativeText"]
-                  },
-                  logo:{
-                    populate:{
-                      image:{
-                        fields: ["url", "alternativeText"]
-                      }
-                    }
-                  },
-                  contact: true,
+                  }
+                }
+              },
+              contact:{
+                populate:{
+                  image:{
+                    fields:["url", "alternativeText"]
+                  }
+                }
+              },
+              dev:{
+                populate:{
+                  image:{
+                    fields:["url", "alternativeText"]
+                  }
+                }
+              },
+              blog:{
+                populate:{
+                  image:{
+                    fields:["url", "alternativeText"]
+                  }
+                }
+              },
+              work:{
+                populate:{
+                  image:{
+                    fields:["url", "alternativeText"]
+                  }
                 }
               }
             }
           }
         }
       }
+    }
+  }
 )
 
 export async function getHomePage() {
