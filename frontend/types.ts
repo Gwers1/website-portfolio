@@ -18,7 +18,7 @@ export interface logoProps{
     image: ImageProps;
 }
 
-type ComponentType = "blocks.landing-page";
+type ComponentType = "blocks.landing-page" | "blocks.info-block";
 
 interface Base<
     T extends ComponentType, //Basically means it can be any type as well as the component type
@@ -33,7 +33,7 @@ interface Base<
     data?: D;
 }
 
-export type Block = LandingPageProps; 
+export type Block = LandingPageProps | InfoBlockProps; 
 
 export interface LandingPageProps extends Base<"blocks.landing-page">{
     heading: string;
@@ -45,4 +45,12 @@ export interface LandingPageProps extends Base<"blocks.landing-page">{
     work?: clickableIconProps;
     logo?: logoProps;
     author?: string;
+}
+
+export interface InfoBlockProps extends Base<"blocks.landing-page">{
+    reversed?: boolean;
+    heading: string;
+    content: string;
+    image: ImageProps;
+    icons: clickableIconProps[];
 }

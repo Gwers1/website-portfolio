@@ -1,5 +1,19 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface BlocksInfoBlock extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_info_blocks';
+  info: {
+    displayName: 'InfoBlock';
+  };
+  attributes: {
+    content: Schema.Attribute.RichText;
+    heading: Schema.Attribute.String;
+    icons: Schema.Attribute.Component<'elements.link', true>;
+    image: Schema.Attribute.Media<'images'>;
+    reversed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
 export interface BlocksLandingPage extends Struct.ComponentSchema {
   collectionName: 'components_blocks_landing_pages';
   info: {
@@ -44,6 +58,7 @@ export interface ElementsLogo extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'blocks.info-block': BlocksInfoBlock;
       'blocks.landing-page': BlocksLandingPage;
       'elements.link': ElementsLink;
       'elements.logo': ElementsLogo;
