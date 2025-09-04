@@ -47,7 +47,7 @@ export interface LandingPageProps extends Base<"blocks.landing-page">{
     author?: string;
 }
 
-export interface InfoBlockProps extends Base<"blocks.landing-page">{
+export interface InfoBlockProps extends Base<"blocks.info-block">{
     reversed?: boolean;
     heading: string;
     content: string;
