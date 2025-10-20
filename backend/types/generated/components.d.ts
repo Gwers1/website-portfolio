@@ -55,6 +55,17 @@ export interface ElementsLogo extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutHeader extends Struct.ComponentSchema {
+  collectionName: 'components_layout_headers';
+  info: {
+    displayName: 'Header';
+  };
+  attributes: {
+    homeLogo: Schema.Attribute.Component<'elements.link', false>;
+    logoNavigation: Schema.Attribute.Component<'elements.link', true>;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
@@ -62,6 +73,7 @@ declare module '@strapi/strapi' {
       'blocks.landing-page': BlocksLandingPage;
       'elements.link': ElementsLink;
       'elements.logo': ElementsLogo;
+      'layout.header': LayoutHeader;
     }
   }
 }

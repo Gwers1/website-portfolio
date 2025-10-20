@@ -100,3 +100,34 @@ export async function getPageBySlug(slug: string){
   url.search = pageBySlugQuery(slug);
   return await fetchAPI(url.href, {method: "GET"});
 }
+
+const globalSettingQuery = qs.stringify({
+    populate:{
+      header: {
+        populate: {
+          homeLogo: {
+            populate:{
+                image:{
+                  fields: ["url", "alternativeText"]
+                }
+              }
+          },
+          logoNavigation: {
+            populate:{
+                image:{
+                  fields: ["url", "alternativeText"]
+                }
+              }
+          },
+          
+        }
+      }
+    }
+});
+
+export async function getGlobalSetting(){
+  const path = "/api/global";
+  const url = new URL(path, BASE_URL);
+  url.search = globalSettingQuery;
+  return fetchAPI(url.href, {method: "GET"});
+}
