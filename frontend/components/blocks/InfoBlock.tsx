@@ -12,7 +12,7 @@ export function InfoBlock({
     return(
         <section>
             <div className="flex flex-col items-center justify-center h-dvh">
-                <div className = "min-h-3/10 md:h-3/10 w-full"> 
+                <div className = "min-h-2/10 md:h-3/10 w-full"> 
                     
                 </div>
                 <div className="relative bg-darkYellow w-full">
@@ -65,7 +65,7 @@ export function InfoBlock({
                         }
                     </div>
                 </div>
-                <div className= "min-h-3/10 h-3/10 w-full">
+                <div className= "h-3/10 w-full">
                 </div>
             </div>
             
