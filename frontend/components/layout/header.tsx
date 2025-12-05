@@ -23,7 +23,7 @@ function ClickIcons({
     isExternal,
     image}:Readonly<clickableIconProps>){
     
-        return(<div key = {id}>
+        return(<div key = {id} className="pt-[1vh]">
             <Link href= {href}>
                 <StrapiImage
                 src = {image.url}
@@ -32,6 +32,7 @@ function ClickIcons({
                 width= {1000}
                 height = {1000}
                 />
+                <p className = "font-alfa text-pretty text-[10.5px] md:text-md 2xl:text-lg text-center break-after-column">{text}</p>
             </Link>
         </div>)
 }
@@ -59,8 +60,8 @@ export function Header({ data }: HeaderProps){
     const {logoNavigation, homeLogo} = data;
 
     return(
-        <header className = "fixed min-h-1/10 w-full bg-red-500 ">
-            <div className = "ml-[2vw] w-1/20 pt-3 bg-amber-700">
+        <header className = "fixed min-h-1/10 w-full  md:columns-2 columns-4 gap-[10vw] bg-red-500">
+            <div className = "md:ml-[2vw] md:w-1/9 pt-[1vh]  md:break-after-column">
                 <Link href= {homeLogo.href}>
                     <StrapiImage
                     src = {homeLogo.image.url}
@@ -69,10 +70,10 @@ export function Header({ data }: HeaderProps){
                     width= {1000}
                     height = {1000}
                     />
-                </Link>
-                <div className = "">
-                        <p className = "font-alfa text-pretty text-[1.6vmin] md:text-[1.4vmin] text-center">Nathan Lu</p>
-                </div>
+                    <p className = "font-alfa text-[10.5px] md:text-md 2xl:text-lg text-center break-after-column">{homeLogo.text}</p>
+                </Link>   
+            </div>
+            <div className = "md:ml-[20vw] md:w-1/3  md:columns-3 md:gap-[3vw]">
                 <CurrentPage page = {pathname} logoNavigation = {logoNavigation}></CurrentPage>
             </div>
         </header>
